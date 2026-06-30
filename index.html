@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlotsZentrum - Die besten Online Slots in Deutschland</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0B0E17;--bg2:#111827;--card:#1A1F35;--card-hover:#222842;--accent:#FFD700;--accent2:#E94560;--text:#E8E8ED;--muted:#8B8FA3;--border:rgba(255,255,255,0.08);--radius:14px;--font:'Inter',sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 0;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.6rem;font-weight:900;color:#fff}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--muted);font-size:0.88rem;font-weight:500;transition:color 0.2s}
+.nav a:hover{color:var(--accent)}
+.search-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:8px 16px;color:var(--muted);font-size:0.82rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:60px 24px;text-align:center;background:linear-gradient(180deg,rgba(233,69,96,0.06) 0%,transparent 100%)}
+.hero h1{font-size:2.8rem;font-weight:900;margin-bottom:16px;line-height:1.15}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto 32px;font-size:1.05rem}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:24px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:2rem;font-weight:800;color:var(--accent)}
+.hero-stat .label{font-size:0.78rem;color:var(--muted);margin-top:4px}
+
+/* Section */
+.section{max-width:1200px;margin:0 auto;padding:48px 24px}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.section-title{font-size:1.4rem;font-weight:800}
+.section-link{color:var(--accent);font-size:0.85rem;font-weight:600}
+
+/* Provider Pills */
+.provider-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:0.82rem;font-weight:600;color:var(--text);cursor:pointer;transition:all 0.2s}
+.pill:hover,.pill.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 15px rgba(255,215,0,0.1)}
+
+/* Slot Cards */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.slot-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;cursor:pointer}
+.slot-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.4);border-color:rgba(255,215,0,0.15)}
+.slot-img{width:100%;height:160px;background:linear-gradient(135deg,#1e2746,#2a1f4e);display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative}
+.slot-badge{position:absolute;top:8px;left:8px;background:var(--accent2);color:#fff;font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.slot-badge.new{background:#4CAF50}
+.slot-badge.hot{background:var(--accent2)}
+.slot-badge.rtp{background:#0088cc}
+.slot-info{padding:14px}
+.slot-name{font-weight:700;font-size:0.95rem;margin-bottom:4px}
+.slot-provider{color:var(--muted);font-size:0.78rem;margin-bottom:8px}
+.slot-meta{display:flex;justify-content:space-between;align-items:center}
+.slot-rtp{font-size:0.78rem;color:var(--accent)}
+.slot-stars{color:var(--accent);font-size:0.75rem}
+.slot-play{display:inline-block;background:linear-gradient(135deg,var(--accent),#FFA500);color:var(--bg);padding:6px 14px;border-radius:8px;font-weight:700;font-size:0.75rem;margin-top:10px;width:100%;text-align:center;text-transform:uppercase}
+.slot-play:hover{box-shadow:0 4px 15px rgba(255,215,0,0.3)}
+
+/* Categories Grid */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;transition:all 0.2s;cursor:pointer}
+.cat-card:hover{border-color:rgba(255,215,0,0.2);transform:translateY(-2px)}
+.cat-icon{font-size:2rem;margin-bottom:8px}
+.cat-name{font-weight:700;font-size:0.9rem;margin-bottom:4px}
+.cat-count{color:var(--muted);font-size:0.75rem}
+
+/* RTP Table */
+.rtp-table{width:100%;border-collapse:collapse}
+.rtp-table th{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);color:var(--muted);font-size:0.78rem;font-weight:600;text-transform:uppercase}
+.rtp-table td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.88rem}
+.rtp-table tr:hover td{background:rgba(255,255,255,0.02)}
+.rtp-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;width:120px}
+.rtp-fill{height:100%;background:var(--accent);border-radius:3px}
+
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 24px 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:32px}
+.footer-col h4{color:var(--accent);font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.footer-col a{display:block;color:var(--muted);font-size:0.85rem;margin-bottom:8px;transition:color 0.2s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:0.78rem}
+.age-badge{background:var(--accent2);color:#fff;padding:2px 8px;border-radius:4px;font-weight:800;font-size:0.75rem;margin-right:8px}
+
+/* Responsive */
+@media(max-width:768px){
+.hero h1{font-size:1.8rem}
+.nav{display:none}
+.slots-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+.hero-stats{gap:20px}
+.cat-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="header-inner">
+    <div class="logo">Slots<span>Zentrum</span></div>
+    <nav class="nav">
+        <a href="#">Slots nach Anbieter</a>
+        <a href="#">Slots nach Thema</a>
+        <a href="#">Slots nach Funktion</a>
+        <a href="#">Kostenlos Spielen</a>
+        <a href="#">Neue Slots</a>
+        <a href="#">Beste Slots</a>
+        <a href="#">Hoher RTP</a>
+    </nav>
+    <div class="search-btn">Suchen...</div>
+</div>
+</header>
+
+<section class="hero">
+    <h1>Die besten <span>Online Slots</span> in Deutschland 2026</h1>
+    <p>Entdecke Tausende von Spielautomaten, vergleiche RTP-Werte, teste kostenlos und finde deine Lieblings-Slots.</p>
+    <div class="hero-stats">
+        <div class="hero-stat"><div class="num">2.500+</div><div class="label">Slot Reviews</div></div>
+        <div class="hero-stat"><div class="num">50+</div><div class="label">Anbieter</div></div>
+        <div class="hero-stat"><div class="num">98.5%</div><div class="label">Max RTP</div></div>
+    </div>
+</section>
+
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Beliebte Anbieter</h2>
+        <a href="#" class="section-link">Alle Anbieter &rarr;</a>
+    </div>
+    <div class="provider-pills">
+        <div class="pill active">Pragmatic Play</div>
+        <div class="pill">Nolimit City</div>
+        <div class="pill">Hacksaw Gaming</div>
+        <div class="pill">Novomatic</div>
+        <div class="pill">NetEnt</div>
+        <div class="pill">Play'n GO</div>
+        <div class="pill">Push Gaming</div>
+        <div class="pill">Big Time Gaming</div>
+        <div class="pill">Red Tiger</div>
+        <div class="pill">ELK Studios</div>
+    </div>
+
+    <div class="slots-grid">
+        <div class="slot-card">
+            <div class="slot-img"><span class="slot-badge hot">Beliebt</span>&#127856;</div>
+            <div class="slot-info">
+                <div class="slot-name">Sweet Bonanza</div>
+                <div class="slot-provider">Pragmatic Play</div>
+                <div class="slot-meta"><span class="slot-rtp">RTP 96.48%</span><span class="slot-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <a href="#" class="slot-play">Jetzt Spielen</a>
+            </div>
+        </div>
+        <div class="slot-card">
+            <div class="slot-img"><span class="slot-badge new">Neu</span>&#9876;&#65039;</div>
+            <div class="slot-info">
+                <div class="slot-name">Mental</div>
+                <div class="slot-provider">Nolimit City</div>
+                <div class="slot-meta"><span class="slot-rtp">RTP 96.08%</span><span class="slot-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+                <a href="#" class="slot-play">Jetzt Spielen</a>
+            </div>
+        </div>
+        <div class="slot-card">
+            <div class="slot-img"><span class="slot-badge rtp">Hoher RTP</span>&#128142;</div>
+            <div class="slot-info">
+                <div class="slot-name">Book of Dead</div>
+                <div class="slot-provider">Play'n GO</div>
+                <div class="slot-meta"><span class="slot-rtp">RTP 96.21%</span><span class="slot-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <a href="#" class="slot-play">Jetzt Spielen</a>
+            </div>
+        </div>
+        <div class="slot-card">
+            <div class="slot-img">&#127920;</div>
+            <div class="slot-info">
+                <div class="slot-name">Gates of Olympus</div>
+                <div class="slot-provider">Pragmatic Play</div>
+                <div class="slot-meta"><span class="slot-rtp">RTP 96.50%</span><span class="slot-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <a href="#" class="slot-play">Jetzt Spielen</a>
+            </div>
+        </div>
+        <div class="slot-card">
+            <div class="slot-img"><span class="slot-badge hot">Beliebt</span>&#127811;</div>
+            <div class="slot-info">
+                <div class="slot-name">Wanted Dead or Wild</div>
+                <div class="slot-provider">Hacksaw Gaming</div>
+                <div class="slot-meta"><span class="slot-rtp">RTP 96.38%</span><span class="slot-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+                <a href="#" class="slot-play">Jetzt Spielen</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Slots nach Thema</h2>
+        <a href="#" class="section-link">Alle Themen &rarr;</a>
+    </div>
+    <div class="cat-grid">
+        <div class="cat-card"><div class="cat-icon">&#127979;</div><div class="cat-name">Aegypten</div><div class="cat-count">45 Slots</div></div>
+        <div class="cat-card"><div class="cat-icon">&#127352;</div><div class="cat-name">Frucht</div><div class="cat-count">62 Slots</div></div>
+        <div class="cat-card"><div class="cat-icon">&#9889;</div><div class="cat-name">Mythologie</div><div class="cat-count">38 Slots</div></div>
+        <div class="cat-card"><div class="cat-icon">&#128142;</div><div class="cat-name">Juwelen</div><div class="cat-count">29 Slots</div></div>
+        <div class="cat-card"><div class="cat-icon">&#127754;</div><div class="cat-name">Abenteuer</div><div class="cat-count">51 Slots</div></div>
+        <div class="cat-card"><div class="cat-icon">&#127922;</div><div class="cat-name">Klassisch</div><div class="cat-count">34 Slots</div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Slots mit Hohem RTP</h2>
+        <a href="#" class="section-link">Alle RTP Slots &rarr;</a>
+    </div>
+    <table class="rtp-table">
+        <tr><th>Slot</th><th>Anbieter</th><th>RTP</th><th></th></tr>
+        <tr><td><strong>Mega Joker</strong></td><td>NetEnt</td><td>99.00%</td><td><div class="rtp-bar"><div class="rtp-fill" style="width:99%"></div></div></td></tr>
+        <tr><td><strong>Blood Suckers</strong></td><td>NetEnt</td><td>98.00%</td><td><div class="rtp-bar"><div class="rtp-fill" style="width:98%"></div></div></td></tr>
+        <tr><td><strong>Starmania</strong></td><td>NextGen</td><td>97.87%</td><td><div class="rtp-bar"><div class="rtp-fill" style="width:97.87%"></div></div></td></tr>
+        <tr><td><strong>White Rabbit</strong></td><td>BTG</td><td>97.72%</td><td><div class="rtp-bar"><div class="rtp-fill" style="width:97.72%"></div></div></td></tr>
+        <tr><td><strong>Jokerizer</strong></td><td>Yggdrasil</td><td>97.60%</td><td><div class="rtp-bar"><div class="rtp-fill" style="width:97.6%"></div></div></td></tr>
+    </table>
+</div>
+
+<footer class="footer">
+<div class="footer-inner">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo" style="margin-bottom:12px">Slots<span>Zentrum</span></div>
+            <p style="color:var(--muted);font-size:0.82rem">Dein Guide fuer die besten Online-Spielautomaten. Unabhaengig, transparent und kostenlos.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Anbieter</h4>
+            <a href="#">Pragmatic Play</a><a href="#">Nolimit City</a><a href="#">Hacksaw Gaming</a><a href="#">Novomatic</a><a href="#">NetEnt</a>
+        </div>
+        <div class="footer-col">
+            <h4>Kategorien</h4>
+            <a href="#">Neue Slots</a><a href="#">Beste Slots</a><a href="#">Hoher RTP</a><a href="#">Kostenlos Spielen</a><a href="#">Megaways</a>
+        </div>
+        <div class="footer-col">
+            <h4>Rechtliches</h4>
+            <a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#">Verantwortungsvolles Spielen</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>&copy; 2026 SlotsZentrum. Alle Rechte vorbehalten.</div>
+        <div><span class="age-badge">18+</span> Gluecksspiel kann suechtig machen.</div>
+    </div>
+</div>
+</footer>
+
+</body>
+</html>
